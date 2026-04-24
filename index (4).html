@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Nivi 💖</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: black;
+    color: white;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 50px;
+    color: #ff4d6d;
+    text-shadow: 0 0 20px #ff4d6d;
+    animation: glow 2s infinite alternate;
+}
+
+#msg {
+    font-size: 22px;
+    margin: 20px;
+    min-height: 50px;
+    color: #ffd6e0;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 0 15px #ff4d6d;
+}
+
+.no {
+    background: #333;
+    color: white;
+    position: absolute;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d6d; }
+    to { text-shadow: 0 0 30px #ff99aa; }
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Nivi 💖</h1>
+<p id="msg"></p>
+
+<button class="yes" onclick="forgive()">Forgive Me 💖</button>
+<button class="no" id="noBtn" onmouseover="move()">No 😈</button>
+
+<script>
+
+// Initial emotional messages
+let messages = [
+"I'm really sorry Nivi… 💔",
+"I didn’t mean to hurt you 😭",
+"You mean a lot to me… 🥺",
+"I miss talking to you 💔",
+"You’re my best friend 🫶",
+"I’ll bring you chocolates forever 🍫",
+"Please don’t stay angry… 😭",
+"I really care about you 💖"
+];
+
+let i = 0;
+function showMessages() {
+    if (i < messages.length) {
+        document.getElementById("msg").innerText = messages[i];
+        i++;
+        setTimeout(showMessages, 2000);
+    }
+}
+showMessages();
+
+// No button escapes
+function move() {
+    let btn = document.getElementById("noBtn");
+    btn.style.left = Math.random()*window.innerWidth + "px";
+    btn.style.top = Math.random()*window.innerHeight + "px";
+}
+
+// After forgive
+function forgive() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff4d6d; text-shadow:0 0 20px #ff4d6d;">😭 Thank You Nivi 💖</h1>
+        <p id="finalMsg" style="font-size:22px; color:#ffd6e0;"></p>
+        <button onclick="finalConfirm()" style="padding:10px 20px; border-radius:10px; background:#ff4d6d; color:white;">
+            One last thing...
+        </button>
+    `;
+
+    let texts = [
+        "I really mean it… I’m sorry 💔",
+        "I never wanted to hurt you 😭",
+        "You’re too important in my life 🫶",
+        "I don’t want to lose our friendship 🥺",
+        "I’ll be better… I promise 💖",
+        "Thank you for forgiving me… 😭"
+    ];
+
+    let j = 0;
+    function showFinalTexts() {
+        if (j < texts.length) {
+            document.getElementById("finalMsg").innerText = texts[j];
+            j++;
+            setTimeout(showFinalTexts, 2000);
+        }
+    }
+    showFinalTexts();
+}
+
+// Final confirmation
+function finalConfirm() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff4d6d;">One Last Question 🥺</h1>
+        <p style="font-size:22px; color:#ffd6e0;">Did you truly forgive me? 💖</p>
+        <button onclick="yesFinal()" style="padding:10px 20px; margin:10px; background:#ff4d6d; color:white; border-radius:10px;">Yes 😌</button>
+        <button onclick="noFinal()" style="padding:10px 20px; margin:10px; background:#333; color:white; border-radius:10px;">Still thinking 😈</button>
+    `;
+}
+
+function yesFinal() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff4d6d;">Best Friends Forever 💖</h1>
+        <p style="font-size:22px;">No more fights… only memories 🫶</p>
+        <p>You’re irreplaceable 😭</p>
+    `;
+}
+
+function noFinal() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff4d6d;">Retrying Apology 🔄</h1>
+        <p>I won’t give up on you 😭💖</p>
+        <button onclick="forgive()" style="padding:10px 20px; border-radius:10px; background:#ff4d6d; color:white;">
+            Try Again 🥺
+        </button>
+    `;
+}
+
+// HEAVY emoji rain
+let emojis = [
+"💖","💗","💓","💞","💕","💘","💝",
+"🥺","😭","😢","😔",
+"✨","🌸","💫",
+"🫶","❤️","🍫"
+];
+
+function createEmoji() {
+    let el = document.createElement("div");
+
+    el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.position = "absolute";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.top = "-50px";
+
+    let size = Math.random()*25 + 15;
+    el.style.fontSize = size + "px";
+
+    let duration = Math.random()*3 + 2;
+    el.style.animation = `fall ${duration}s linear`;
+
+    el.style.opacity = Math.random()*0.7 + 0.3;
+
+    document.body.appendChild(el);
+
+    setTimeout(() => {
+        el.remove();
+    }, duration * 1000);
+}
+
+// INTENSITY (change 80 → 40 for insane mode)
+setInterval(createEmoji, 80);
+
+</script>
+
+</body>
+</html>
